@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SASMIRA Institutes · Textiles, design &amp; management in Mumbai</title>
+<meta name="description" content="SASMIRA Institutes, Worli, Mumbai: diploma, degree and postgraduate programmes in textiles, fashion design and management since 1950.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/menu.css">
+<style>
+:root{--ink:#F6F2E8;--muted:#C9D4CB;--green:#3FBF6A;--deep:#062618;--lime:#C8F169}
+*{box-sizing:border-box}
+html,body{margin:0;background:#050d09;color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
+
+/* film */
+#stage{position:fixed;inset:0;z-index:0;background:#050d09}
+#film{width:100%;height:100%;display:block}
+#shade{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(3,14,9,.78) 0%,rgba(3,14,9,.45) 34%,rgba(3,14,9,0) 62%),
+             linear-gradient(0deg,rgba(3,14,9,.55) 0%,rgba(3,14,9,0) 30%),
+             linear-gradient(180deg,rgba(3,14,9,.5) 0%,rgba(3,14,9,0) 18%)}
+#track{position:relative;z-index:2}
+.chapter{height:240vh}
+.chapter:first-child{height:200vh}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px clamp(20px,4vw,56px);transition:background .4s,backdrop-filter .4s}
+header.solid{background:rgba(5,20,13,.72);backdrop-filter:blur(10px)}
+header img{height:46px;width:auto;display:block}
+header nav{display:flex;gap:30px;font-size:15px;font-weight:500}
+header nav a{text-decoration:none;opacity:.86}header nav a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:15px;padding:14px 22px;border-radius:999px;border:0;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--green);color:#04170d}
+.btn-ghost{background:rgba(246,242,232,.1);color:var(--ink);border:1px solid rgba(246,242,232,.35);backdrop-filter:blur(6px)}
+.menu-btn{display:none}
+
+/* text panels */
+#panels{position:fixed;inset:0;z-index:5;pointer-events:none}
+.panel{position:absolute;left:clamp(20px,6vw,96px);top:50%;width:min(560px,86vw);transform:translateY(-50%);opacity:0;will-change:opacity,transform}
+.panel.on{pointer-events:auto}
+.eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);margin-bottom:18px}
+.panel[data-ch="0"]{width:min(820px,88vw)}
+.panel h1{margin:0;font-size:clamp(52px,7.4vw,112px);line-height:.95;letter-spacing:-.01em}
+.panel h2{margin:0;font-size:clamp(42px,5.4vw,80px);line-height:.98}
+.panel h1 em,.panel h2 em{color:#A9E9BE}
+.panel p{margin:20px 0 0;font-size:clamp(16px,1.35vw,19px);line-height:1.6;color:var(--muted);max-width:520px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.list{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:10px}
+.list li{display:flex;gap:16px;align-items:baseline;padding:14px 18px;border-radius:14px;background:rgba(6,30,19,.55);border:1px solid rgba(169,233,190,.18);backdrop-filter:blur(8px)}
+.list b{font-weight:600;min-width:150px}
+.list span{color:var(--muted);font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.stat{padding:18px;border-radius:14px;background:rgba(6,30,19,.55);border:1px solid rgba(169,233,190,.18);backdrop-filter:blur(8px)}
+.stat strong{display:block;font-family:'Instrument Serif',serif;font-weight:400;font-size:44px;line-height:1}
+.stat span{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
+.counters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 40px;margin-top:34px}
+.counters strong{display:block;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(56px,6vw,88px);line-height:.9}
+.counters span{display:block;margin-top:8px;font-size:15px;color:var(--muted)}
+.link{display:inline-block;margin-top:26px;font-weight:600;text-underline-offset:6px}
+
+/* progress rail */
+#rail{transition:opacity .4s;position:fixed;right:clamp(14px,2.4vw,36px);top:50%;transform:translateY(-50%);z-index:15;display:flex;flex-direction:column;gap:14px}
+#rail button{position:relative;width:12px;height:12px;border-radius:50%;border:1.5px solid rgba(246,242,232,.6);background:transparent;padding:0;cursor:pointer;transition:all .3s}
+#rail button.on{background:var(--green);border-color:var(--green);transform:scale(1.25)}
+#rail button span{color:var(--ink);text-shadow:0 1px 6px rgba(0,0,0,.6);position:absolute;right:24px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:12px;font-weight:500;opacity:0;transition:opacity .3s;pointer-events:none}
+#rail button:hover span,#rail button.on span{opacity:.9}
+#cue{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:6;font-size:13px;letter-spacing:.08em;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:10px;transition:opacity .4s}
+#cue i{width:1px;height:42px;background:linear-gradient(var(--green),transparent);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* loader */
+#loader{position:fixed;inset:0;z-index:50;background:#050d09;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .8s}
+#loader img{height:56px}
+#loader .bar{width:200px;height:2px;background:rgba(246,242,232,.15);border-radius:2px;overflow:hidden}
+#loader .bar i{display:block;height:100%;width:0;background:var(--green);transition:width .2s}
+#loader p{margin:0;font-size:13px;color:var(--muted);letter-spacing:.08em}
+
+/* footer */
+footer{position:relative;z-index:3;background:#F3EEE2;color:#13241A;padding:110px clamp(20px,6vw,96px) 40px}
+footer .cta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px;padding-bottom:64px;border-bottom:1px solid #DCD3BF}
+footer h2{margin:0;font-size:clamp(44px,6vw,92px);line-height:.95;max-width:820px}
+footer h2 em{color:#2E7D4F}
+footer .btn-dark{background:#13241A;color:#F3EEE2}
+footer .btn-line{border:1px solid #13241A;color:#13241A;background:transparent}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:36px;padding:56px 0}
+.cols h3{margin:0 0 14px;font-family:'Instrument Serif',serif;font-weight:400;font-size:24px}
+.cols a{display:block;text-decoration:none;font-size:15px;color:#3A4A3F;padding:5px 0}
+.cols a:hover{color:#2E7D4F}
+.cols p{margin:0;font-size:15px;line-height:1.7;color:#3A4A3F}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:13px;color:#5E6B61;border-top:1px solid #DCD3BF;padding-top:26px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:20px;top:20px;z-index:99;background:#fff;color:#000;padding:10px}
+
+@media (max-width:820px){
+  header nav{display:none}
+  .menu-btn{display:inline-flex}
+  header .btn-primary{display:none}
+  .panel{top:auto;bottom:9vh;transform:none}
+  #shade{background:linear-gradient(0deg,rgba(3,14,9,.88) 0%,rgba(3,14,9,.55) 45%,rgba(3,14,9,0) 75%),linear-gradient(180deg,rgba(3,14,9,.5) 0%,rgba(3,14,9,0) 18%)}
+  .list b{min-width:110px}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stat strong{font-size:32px}
+  #rail,#cue{display:none}
+  .list li{padding:10px 14px}
+}
+@media (prefers-reduced-motion:reduce){#cue i{animation:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contact">Skip to contact</a>
+
+<div id="loader" role="status" aria-live="polite">
+  <img src="assets/logo-white.png" alt="SASMIRA">
+  <div class="bar"><i></i></div>
+  <p>Opening campus… <span id="pct">0</span>%</p>
+</div>
+
+<div id="stage" aria-hidden="true"><canvas id="film"></canvas></div>
+<div id="shade" aria-hidden="true"></div>
+
+<header id="top">
+  <a href="index.html" aria-label="SASMIRA home"><img src="assets/logo-white.png" alt="SASMIRA, The Synthetic &amp; Art Silk Mills' Research Association"></a>
+  <nav aria-label="Main">
+    <a href="about.html">About</a><a href="institutes.html">Institutes</a><a href="admissions.html">Admissions</a><a href="research.html">Research</a><a href="testing.html">Testing</a><a href="contact.html">Contact</a>
+  </nav>
+  <div style="display:flex;gap:10px;align-items:center"><a class="btn btn-primary hdr-apply" href="admissions.html">Apply now ↗</a><button class="mnav-btn" type="button" data-menu-open aria-expanded="false" aria-controls="mnav"><i></i><span>Menu</span></button></div>
+</header>
+
+<div class="mnav" id="mnav" aria-hidden="true" role="dialog" aria-label="Site menu">
+  <div class="mnav-top"><a href="index.html"><img src="assets/logo-white.png" alt="SASMIRA home"></a><button class="mnav-close" type="button" data-menu-close>Close ✕</button></div>
+  <div class="mnav-grid"><div><h3>About</h3><a class="ml" href="index.html" aria-current="page">Home</a><a class="ml" href="about.html">About SASMIRA</a><a class="ml" href="leadership.html">Leadership & team</a><a class="ml" href="infrastructure.html">Campus & infrastructure</a><a class="ml" href="news.html">News & events</a></div><div><h3>Study</h3><a class="ml" href="institutes.html">Our institutes</a><a class="ml sub" href="simmt.html">SIMMT · Textile technology</a><a class="ml sub" href="sidt.html">SIDT · Design</a><a class="ml sub" href="simsr.html">SIMSR · Management</a><a class="ml sub" href="sbs.html">SBS · Business school</a><a class="ml sub" href="sics.html">SICS · Commerce & IT</a><a class="ml" href="admissions.html">Admissions</a><a class="ml" href="skill-development.html">Skill development</a></div><div><h3>Research & services</h3><a class="ml" href="research.html">Research & innovation</a><a class="ml" href="agrotextiles.html">Agrotextiles · CoE</a><a class="ml" href="testing.html">Testing services</a><a class="ml" href="membership.html">Consultancy & membership</a><a class="ml" href="mmti.html">MMTI journal</a></div><div><h3>Connect</h3><a class="ml" href="careers.html">Careers</a><a class="ml" href="faq.html">FAQ</a><a class="ml" href="contact.html">Contact us</a></div></div>
+  <div><a class="mapply" href="admissions.html">Apply for 2027–28 ↗</a></div>
+  <div class="mnav-foot"><span>Sasmira Marg, Worli, Mumbai 400030</span><a href="tel:+912269776000">+91 22 6977 6000</a><a href="mailto:info@sasmira.org">info@sasmira.org</a></div>
+</div>
+<nav id="rail" aria-label="Chapters"></nav>
+<div id="cue" aria-hidden="true">SCROLL TO FOLLOW THE THREAD<i></i></div>
+
+<!-- text panels, one per chapter -->
+<div id="panels">
+  <section class="panel" data-ch="0" aria-labelledby="h0">
+    <span class="eyebrow">SASMIRA Institutes · Worli, Mumbai · Since 1950</span>
+    <h1 id="h0" class="serif">Learn textiles where <em>they're made.</em></h1>
+    <p>Five institutes on one campus offer diplomas, degrees and postgraduate programmes in textiles, design and management. You learn next to a working textile research centre.</p>
+    <div class="ctas"><a class="btn btn-primary" href="admissions.html">Apply for 2027–28 ↗</a><a class="btn btn-ghost" href="#ch-5">Explore programmes ↓</a></div>
+  </section>
+
+  <section class="panel" data-ch="1" aria-labelledby="h1">
+    <span class="eyebrow">01 · Why SASMIRA</span>
+    <h2 id="h1" class="serif">Learn on real looms, <em>not just slides.</em></h2>
+    <ul class="list">
+      <li><b>Hands-on</b><span>Studios, workshops and labs from your first semester</span></li>
+      <li><b>Industry-born</b><span>Founded by India's textile industry in 1950</span></li>
+      <li><b>One campus</b><span>Design, technology and business students side by side</span></li>
+      <li><b>Mumbai</b><span>Close to India's fashion, textile and business hubs</span></li>
+    </ul>
+  </section>
+
+  <section class="panel" data-ch="2" aria-labelledby="h2">
+    <span class="eyebrow">02 · Textile science &amp; technology</span>
+    <h2 id="h2" class="serif">Study the science inside <em>every fabric.</em></h2>
+    <p>SIMMT students train in the same NABL-accredited labs that SASMIRA's own scientists use. They learn to read a fibre under the microscope, test colour fastness and solve real problems from the factory floor.</p>
+    <div class="stats">
+      <div class="stat"><strong>Labs</strong><span>physical, chemical and microbiology</span></div>
+      <div class="stat"><strong>Diploma</strong><span>man-made textile technology</span></div>
+      <div class="stat"><strong>Diploma</strong><span>textile chemistry</span></div>
+    </div>
+    <a class="link" href="simmt.html">View SIMMT programmes →</a>
+  </section>
+
+  <section class="panel" data-ch="3" aria-labelledby="h3">
+    <span class="eyebrow">03 · Student research</span>
+    <h2 id="h3" class="serif">Ideas that grow beyond <em>the classroom.</em></h2>
+    <p>At SASMIRA's Centre of Excellence for Agrotech, students work on live projects in technical textiles, from shade nets to smart fabrics, with researchers whose work is already in use on Indian farms.</p>
+    <div class="stats">
+      <div class="stat"><strong>10</strong><span>patents granted to SASMIRA</span></div>
+      <div class="stat"><strong>+97%</strong><span>crop yield from our net research</span></div>
+      <div class="stat"><strong>Live</strong><span>projects with industry</span></div>
+    </div>
+  </section>
+
+  <section class="panel" data-ch="4" aria-labelledby="h4">
+    <span class="eyebrow">04 · Campus</span>
+    <h2 id="h4" class="serif">Study in the heart <em>of Mumbai.</em></h2>
+    <div class="counters">
+      <div><strong data-count="75" data-suffix="+">0</strong><span>years of teaching textiles</span></div>
+      <div><strong data-count="5" data-suffix="">0</strong><span>institutes, one campus</span></div>
+      <div><strong data-count="2000" data-suffix="+">0</strong><span>students every year</span></div>
+      <div><strong data-count="4" data-suffix="">0</strong><span>levels: diploma, degree, PG, PhD</span></div>
+    </div>
+  </section>
+
+  <section class="panel" data-ch="5" aria-labelledby="h5">
+    <span class="eyebrow">05 · Programmes</span>
+    <h2 id="h5" class="serif">Find the course <em>that fits you.</em></h2>
+    <ul class="list">
+      <li><b>SIDT</b><span>B.Des in fashion and textile design</span></li>
+      <li><b>SIMMT</b><span>Diplomas in textile technology and chemistry</span></li>
+      <li><b>SIMSR</b><span>MMS and PhD in management</span></li>
+      <li><b>SBS</b><span>PGDM business programmes</span></li>
+      <li><b>SICS</b><span>B.Com, BMS, B.Sc IT and BCA</span></li>
+    </ul>
+    <a class="link" href="institutes.html">Compare all courses →</a>
+  </section>
+
+  <section class="panel" data-ch="6" aria-labelledby="h6">
+    <span class="eyebrow">06 · Your future</span>
+    <h2 id="h6" class="serif">From the classroom <em>to the runway.</em></h2>
+    <p>Designers, textile technologists, merchandisers and managers. Our students go on to build India's fashion and textile industry. Yours could be the next name on the label.</p>
+    <div class="ctas"><a class="btn btn-primary" href="admissions.html">Apply now ↗</a><a class="btn btn-ghost" href="contact.html">Book a campus visit</a></div>
+  </section>
+</div>
+
+<!-- scroll track: one chapter per clip -->
+<main id="track">
+  <div class="chapter" id="ch-0"></div>
+  <div class="chapter" id="ch-1"></div>
+  <div class="chapter" id="ch-2"></div>
+  <div class="chapter" id="ch-3"></div>
+  <div class="chapter" id="ch-4"></div>
+  <div class="chapter" id="ch-5"></div>
+  <div class="chapter" id="ch-6"></div>
+</main>
+
+<footer id="contact">
+  <div class="cta">
+    <h2 class="serif">Your story starts <em>here.</em></h2>
+    <div class="ctas"><a class="btn btn-dark" href="admissions.html">Apply for 2027–28 ↗</a><a class="btn btn-line" href="tel:+912269776000">Talk to admissions</a></div>
+  </div>
+  <div class="cols">
+    <div><h3>Visit campus</h3><p>SASMIRA<br>Sasmira Marg, Worli<br>Mumbai, Maharashtra 400030</p></div>
+    <div><h3>Institutes</h3><a href="sidt.html">SIDT · Design</a><a href="simmt.html">SIMMT · Textile technology</a><a href="simsr.html">SIMSR · Management</a><a href="sbs.html">SBS · Business</a><a href="sics.html">SICS · Commerce &amp; IT</a></div>
+    <div><h3>Students</h3><a href="admissions.html">Admissions</a><a href="institutes.html">Compare courses</a><a href="skill-development.html">Skill development</a><a href="news.html">News &amp; events</a><a href="faq.html">FAQ</a></div>
+    <div><h3>SASMIRA</h3><a href="about.html">About us</a><a href="leadership.html">Leadership</a><a href="infrastructure.html">Campus &amp; infrastructure</a><a href="careers.html">Careers</a></div>
+    <div><h3>Services</h3><a href="research.html">Research</a><a href="agrotextiles.html">Agrotextiles</a><a href="testing.html">Testing</a><a href="membership.html">Membership</a><a href="mmti.html">MMTI journal</a></div>
+    <div><h3>Contact</h3><a href="tel:+912269776000">+91 22 6977 6000</a><a href="mailto:info@sasmira.org">info@sasmira.org</a><a href="contact.html">All contacts &amp; map</a></div>
+  </div>
+  <div class="legal"><span>An approved body of the Ministry of Textiles, Government of India</span><span>© 2026 SASMIRA</span></div>
+</footer>
+
+<script>
+(() => {
+  const TOTAL = 600;                                  // frames in the film
+  const MARKS = [0, 90, 174, 258, 342, 426, 510, 599]; // frame where each chapter starts (+ end)
+  const LABELS = ['Welcome','Why SASMIRA','Textile science','Research','Campus','Programmes','Your future'];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const canvas = document.getElementById('film'), ctx = canvas.getContext('2d');
+  const loaded = new Uint8Array(TOTAL);
+  const chapters = [...document.querySelectorAll('.chapter')];
+  const panels = [...document.querySelectorAll('.panel')];
+  const rail = document.getElementById('rail'), header = document.getElementById('top'), cue = document.getElementById('cue');
+
+  /* --- loading: frames are packed 60 per file; first pack first, then the rest --- */
+  let done = 0, started = false;
+  const pct = document.getElementById('pct'), bar = document.querySelector('#loader .bar i');
+  const blobs = new Array(TOTAL), cache = new Map(), pending = new Set();
+  async function loadPack(k, idx){
+    const bin = atob(await (await fetch('packs/p' + k + '.txt')).text());
+    const bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    idx.offs[k].forEach(([o, n], j) => { const i = k * idx.per + j; blobs[i] = new Blob([bytes.subarray(o, o + n)], { type: 'image/webp' }); loaded[i] = 1; done++; });
+    if (k === 0) await decodeAround(0);
+  }
+  /* keep only a small window of decoded frames in memory (phones can't hold 600) */
+  function decode(i){
+    if (i < 0 || i >= TOTAL || !blobs[i] || cache.has(i) || pending.has(i)) return Promise.resolve();
+    pending.add(i);
+    return createImageBitmap(blobs[i]).then(bm => { cache.set(i, bm); pending.delete(i); }, () => pending.delete(i));
+  }
+  function decodeAround(f){
+    const jobs = []; for (let d = -4; d <= 10; d++) jobs.push(decode(f + d));
+    if (cache.size > 40) for (const [i, bm] of cache) if (Math.abs(i - f) > 20 && bm !== last) { cache.delete(i); bm.close && bm.close(); }
+    return Promise.all(jobs);
+  }
+  async function loadAll(){
+    const idx = await (await fetch('packs/index.json')).json();
+    await loadPack(0, idx); start();
+    for (let k = 1; k < idx.offs.length; k += 2) await Promise.all([loadPack(k, idx), k + 1 < idx.offs.length ? loadPack(k + 1, idx) : 0]);
+  }
+  const tick = setInterval(() => { const p = Math.min(100, Math.round(done / 60 * 100)); pct.textContent = p; bar.style.width = p + '%'; if (started) clearInterval(tick); }, 80);
+  function start(){ if (started) return; started = true; resize(); const L = document.getElementById('loader'); L.style.opacity = 0; setTimeout(() => L.remove(), 800); requestAnimationFrame(loop); }
+
+  /* --- canvas sizing --- */
+  function resize(){ const d = Math.min(devicePixelRatio || 1, 2); canvas.width = innerWidth * d; canvas.height = innerHeight * d; }
+  addEventListener('resize', resize);
+
+  let last = null;
+  function nearest(i){ for (let k = 0; k < 30; k++){ if (cache.has(i-k)) return cache.get(i-k); if (cache.has(i+k)) return cache.get(i+k); } return last; }
+  function draw(img, alpha, zoom){
+    if (!img) return;
+    const cw = canvas.width, ch = canvas.height, s = Math.max(cw / img.width, ch / img.height) * zoom;
+    const w = img.width * s, h = img.height * s;
+    ctx.globalAlpha = alpha; try { ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h); } catch (e) {} ctx.globalAlpha = 1;
+  }
+
+  /* --- scroll → film position --- */
+  function chapterState(){
+    const y = scrollY, vh = innerHeight;
+    for (let c = 0; c < chapters.length; c++){
+      const top = chapters[c].offsetTop, h = chapters[c].offsetHeight;
+      if (y < top + h || c === chapters.length - 1){
+        const t = Math.min(1, Math.max(0, (y - top) / (h - (c === chapters.length - 1 ? vh : 0))));
+        return { c, t };
+      }
+    }
+    return { c: 0, t: 0 };
+  }
+  let cur = 0;
+  function loop(){
+    const { c, t } = chapterState();
+    const target = MARKS[c] + t * (MARKS[c+1] - MARKS[c]);
+    cur += (target - cur) * (reduce ? 1 : 0.14);           // inertia = smooth glide
+    if (Math.abs(target - cur) < 0.01) cur = target;
+
+    // gentle push-in near each join so chapters feel like one camera move
+    let zoom = 1.02;
+    if (!reduce){ for (let k = 1; k < MARKS.length - 1; k++){ const d = Math.abs(cur - MARKS[k]); if (d < 18) zoom = Math.max(zoom, 1.02 + 0.05 * (1 - d / 18) ** 2); } }
+
+    const f0 = Math.floor(cur), a = cur - f0;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    decodeAround(f0);
+    const base = nearest(f0); if (base) last = base;
+    draw(base, 1, zoom);
+    if (a > 0.02 && cache.has(f0 + 1)) draw(cache.get(f0 + 1), a, zoom); // blend between frames
+
+    panelsUpdate(c, t);
+    header.classList.toggle('solid', scrollY > innerHeight * .5);
+    cue.style.opacity = scrollY > 40 ? 0 : 1;
+    rail.style.opacity = document.getElementById('contact').getBoundingClientRect().top < innerHeight * .8 ? 0 : 1;
+    requestAnimationFrame(loop);
+  }
+
+  /* --- text panels: rise in, hold, drift out --- */
+  const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+  function panelsUpdate(c, t){
+    const footTop = document.getElementById('contact').getBoundingClientRect().top;
+    const footFade = ease((footTop - innerHeight * .35) / (innerHeight * .5));
+    panels.forEach((p, i) => {
+      let o = 0, y = 0;
+      if (i === c){
+        const inn = i === 0 ? 1 : ease((t - .06) / .16), out = 1 - ease((t - .78) / .16);
+        o = Math.min(inn, i === panels.length - 1 ? 1 : out);
+        y = (1 - inn) * 40 - (1 - (i === panels.length - 1 ? 1 : out)) * 40;
+      }
+      if (i === panels.length - 1) o *= footFade;
+      p.style.opacity = o.toFixed(3);
+      p.style.transform = (innerWidth > 820 ? 'translateY(calc(-50% + ' : 'translateY(calc(0px + ') + y.toFixed(1) + 'px))';
+      p.classList.toggle('on', o > .5);
+      p.setAttribute('aria-hidden', o > .5 ? 'false' : 'true');
+    });
+    // counters
+    if (c === 4) document.querySelectorAll('[data-count]').forEach(el => {
+      const n = +el.dataset.count, v = Math.round(n * ease((t - .1) / .45));
+      el.textContent = v.toLocaleString('en-IN') + (v === n ? el.dataset.suffix : '');
+    });
+    [...rail.children].forEach((b, i) => b.classList.toggle('on', i === c));
+  }
+
+  /* --- chapter rail --- */
+  LABELS.forEach((l, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', l);
+    b.innerHTML = '<span>' + l + '</span>'; b.onclick = () => scrollTo({ top: chapters[i].offsetTop + chapters[i].offsetHeight * .3, behavior: 'smooth' }); rail.appendChild(b); });
+
+  /* anchor links land mid-chapter so the text is visible */
+  document.querySelectorAll('a[href^="#ch-"]').forEach(a => a.addEventListener('click', e => { e.preventDefault();
+    const el = document.querySelector(a.getAttribute('href')); scrollTo({ top: el.offsetTop + el.offsetHeight * .3, behavior: 'smooth' }); }));
+
+  loadAll();
+  setTimeout(start, 6000); // never hold the page hostage on a slow connection
+})();
+</script>
+<script src="assets/site.js"></script>
+</body>
+</html>

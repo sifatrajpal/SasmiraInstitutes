@@ -1,0 +1,21 @@
+/* Full-screen site menu, shared by every page (homepage included) */
+.mnav-btn{display:inline-flex;align-items:center;gap:10px;background:rgba(246,242,232,.12);color:#F6F2E8;border:1px solid rgba(246,242,232,.35);border-radius:999px;padding:12px 18px;font:600 15px Inter,system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
+.mnav-btn i{display:block;width:16px;height:2px;background:currentColor;position:relative}
+.mnav-btn i::before,.mnav-btn i::after{content:"";position:absolute;left:0;width:16px;height:2px;background:currentColor}
+.mnav-btn i::before{top:-5px}.mnav-btn i::after{top:5px}
+.mnav{position:fixed;inset:0;z-index:100;background:#062618;color:#F6F2E8;display:flex;flex-direction:column;padding:22px clamp(20px,5vw,72px) 40px;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.mnav.open{opacity:1;visibility:visible}
+.mnav-top{display:flex;justify-content:space-between;align-items:center}
+.mnav-top img{height:46px;width:auto}
+.mnav-close{background:#C8F169;color:#062618;border:0;border-radius:999px;padding:12px 20px;font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+.mnav-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;margin-top:clamp(36px,7vh,80px)}
+.mnav h3{margin:0 0 16px;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#C8F169}
+.mnav a.ml{display:block;color:#F6F2E8;text-decoration:none;font-family:'Instrument Serif',Georgia,serif;font-size:clamp(24px,2.3vw,34px);line-height:1.25;padding:3px 0;opacity:.88;transition:opacity .2s,transform .25s}
+.mnav a.ml:hover,.mnav a.ml[aria-current=page]{opacity:1;color:#C8F169;transform:translateX(6px)}
+.mnav a.ml.sub{font-family:Inter,system-ui,sans-serif;font-size:15px;opacity:.7;padding:4px 0 4px 14px}
+.mnav-foot{margin-top:auto;padding-top:40px;display:flex;flex-wrap:wrap;gap:12px 28px;font-size:14px;color:#B9CBBF}
+.mnav-foot a{color:inherit}
+.mnav .mapply{display:inline-flex;margin-top:24px;background:#C8F169;color:#062618;border-radius:999px;padding:14px 22px;font:600 15px Inter,system-ui,sans-serif;text-decoration:none}
+@media (max-width:900px){.mnav-grid{grid-template-columns:1fr 1fr;gap:30px}}
+@media (max-width:520px){.mnav-grid{grid-template-columns:1fr}.mnav-btn span{display:none}}
+body.mnav-lock{overflow:hidden}
